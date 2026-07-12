@@ -1,0 +1,44 @@
+---
+import BaseLayout from "./BaseLayout.astro";
+import { AUTHOR_NAME } from "../consts";
+import { formatDate, getReadingTime, type Post } from "../utils/posts";
+
+interface Props {
+  post: Post;
+}
+
+const { post } = Astro.props;
+const { data } = post;
+---
+
+<BaseLayout title={data.title} description={data.description} image={data.hero} type="article">
+  <article class="article-shell">
+    <header class="article-header">
+      <div class="category-label"><span></span>{data.tags.join(" · ")}</div>
+      <h1>{data.title}</h1>
+      <p class="article-deck">{data.description}</p>
+      <div class="article-meta">
+        <span class="author"><i></i>{AUTHOR_NAME}</span>
+        <span aria-hidden="true">·</span>
+        <time datetime={data.published.toISOString()}>{formatDate(data.published)}</time>
+        <span aria-hidden="true">·</span>
+        <span>{getReadingTime(post.body ?? "")} min read</span>
+        {data.engine && <span class="engine-badge"><i></i>{data.engine}</span>}
+      </div>
+    </header>
+
+    <figure class="article-hero">
+      <img src={data.hero} alt={data.heroAlt} />
+      <figcaption>Development image for {data.title.toLowerCase()}.</figcaption>
+    </figure>
+
+    <div class="prose">
+      <slot />
+    </div>
+
+    <aside class="article-signoff">
+      <span>End of entry</span>
+      <a href="/">← Back to devlog</a>
+    </aside>
+  </article>
+</BaseLayout>

@@ -1,0 +1,47 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import VoxelMark from "../components/VoxelMark.astro";
+import { AUTHOR_NAME, GITHUB_URL, ITCH_URL } from "../consts";
+---
+
+<BaseLayout title="About" description="About the developer and the FarGlade project.">
+  <article class="about shell">
+    <header class="about-header">
+      <p class="kicker">About the project</p>
+      <h1>Making worlds from<br /><span>small, deliberate pieces.</span></h1>
+    </header>
+
+    <div class="about-grid">
+      <aside class="profile-panel">
+        <VoxelMark size="large" />
+        <div>
+          <strong>{AUTHOR_NAME}</strong>
+          <span>Graphics programmer<br />and game developer</span>
+        </div>
+        <dl>
+          <div><dt>Project</dt><dd>FarGlade</dd></div>
+          <div><dt>Engine</dt><dd>Unreal Engine 5</dd></div>
+          <div><dt>Status</dt><dd><i></i>In development</dd></div>
+        </dl>
+      </aside>
+
+      <div class="about-copy prose">
+        <h2>Hi, I’m Your Name.</h2>
+        <p>I’m a developer interested in real-time rendering, procedural systems, and the engineering work that makes interactive worlds feel coherent. FarGlade is a personal voxel project where I explore those ideas in practice.</p>
+        <p>This devlog documents the useful parts of that process: the systems that worked, the assumptions that did not, and the measurements that changed the direction of the project.</p>
+
+        <h2>About FarGlade</h2>
+        <p>FarGlade is a work-in-progress voxel world built around large landscapes, responsive terrain, and a quiet sense of exploration. The project is also a practical test bed for rendering and engine architecture.</p>
+
+        <blockquote><p>The final text here should explain what you care about as a developer, not just list the tools you use.</p></blockquote>
+
+        <h2>Elsewhere</h2>
+        <div class="about-links">
+          <a href={GITHUB_URL} target="_blank" rel="noreferrer"><span>GitHub</span><b>Code and experiments</b><i>↗</i></a>
+          <a href={ITCH_URL} target="_blank" rel="noreferrer"><span>itch.io</span><b>Project builds</b><i>↗</i></a>
+          <a href="mailto:hello@example.com"><span>Email</span><b>hello@example.com</b><i>↗</i></a>
+        </div>
+      </div>
+    </div>
+  </article>
+</BaseLayout>

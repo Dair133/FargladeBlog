@@ -1,0 +1,30 @@
+---
+interface Props {
+  size?: "small" | "large";
+}
+
+const { size = "small" } = Astro.props;
+---
+
+<span class:list={["voxel-mark", `voxel-mark--${size}`]} aria-hidden="true">
+  <i></i><i></i><i></i><i></i><i></i>
+</span>
+
+<style>
+  .voxel-mark {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: 2px;
+    flex: none;
+  }
+
+  .voxel-mark--small { width: 22px; height: 22px; }
+  .voxel-mark--large { width: 38px; height: 38px; gap: 3px; }
+  i { display: block; background: var(--accent); }
+  i:nth-child(1) { grid-area: 1 / 1; }
+  i:nth-child(2) { grid-area: 1 / 3; background: var(--accent-muted); }
+  i:nth-child(3) { grid-area: 2 / 2; }
+  i:nth-child(4) { grid-area: 3 / 1; background: var(--accent-muted); }
+  i:nth-child(5) { grid-area: 3 / 3; }
+</style>

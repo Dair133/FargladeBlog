@@ -1,0 +1,39 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PostCard from "../components/PostCard.astro";
+import { byNewest } from "../utils/posts";
+
+const posts = (await getCollection("posts", ({ data }) => !data.draft)).sort(byNewest);
+const featured = posts.find((post) => post.data.featured) ?? posts[0];
+const remaining = posts.filter((post) => post.id !== featured?.id);
+---
+
+<BaseLayout>
+  <section class="home-intro shell">
+    <div class="intro-index" aria-hidden="true">FG<span>/</span>01</div>
+    <div>
+      <p class="kicker">Independent game development journal</p>
+      <h1>Building a voxel world,<br /><span>one system at a time.</span></h1>
+      <p class="intro-copy">Notes from the development of FarGlade, with a focus on rendering, procedural generation, and the engineering decisions behind the world.</p>
+    </div>
+  </section>
+
+  {featured && (
+    <section class="content-band content-band--featured">
+      <div class="shell">
+        <div class="section-heading"><span>01</span><h2>Latest field note</h2><i></i></div>
+        <PostCard post={featured} featured />
+      </div>
+    </section>
+  )}
+
+  <section class="content-band content-band--index">
+    <div class="shell">
+      <div class="section-heading"><span>02</span><h2>From the devlog</h2><i></i><b>{String(posts.length).padStart(2, "0")} entries</b></div>
+      <div class="post-list">
+        {remaining.map((post) => <PostCard post={post} />)}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

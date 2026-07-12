@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; -webkit-font-smoothing:antialiased; }
+  ::selection { background: oklch(0.7 0.16 150); color: oklch(0.16 0.02 155); }
+</style>
+</helmet>
+
+<div style="min-height:100vh;background:oklch(0.19 0.018 158);color:oklch(0.9 0.012 150);background-image:linear-gradient(oklch(0.22 0.02 158) 1px, transparent 1px), linear-gradient(90deg, oklch(0.22 0.02 158) 1px, transparent 1px);background-size:22px 22px">
+
+  <!-- top accent strip -->
+  <div style="height:3px;width:100%;background:linear-gradient(90deg, oklch(0.72 0.17 150), oklch(0.6 0.15 158))"></div>
+
+  <!-- nav -->
+  <nav style="border-bottom:1px solid oklch(0.27 0.02 158);background:oklch(0.17 0.018 158)">
+    <div style="max-width:760px;margin:0 auto;padding:18px 28px;display:flex;align-items:center;justify-content:space-between;gap:24px">
+      <a href="#" style="display:flex;align-items:center;gap:11px;text-decoration:none;color:inherit">
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:1fr 1fr 1fr;width:22px;height:22px;gap:1.5px;flex:none">
+          <div style="background:oklch(0.72 0.17 150)"></div>
+          <div style="background:transparent"></div>
+          <div style="background:oklch(0.5 0.12 152)"></div>
+          <div style="background:transparent"></div>
+          <div style="background:oklch(0.72 0.17 150)"></div>
+          <div style="background:transparent"></div>
+          <div style="background:oklch(0.5 0.12 152)"></div>
+          <div style="background:transparent"></div>
+          <div style="background:oklch(0.72 0.17 150)"></div>
+        </div>
+        <span style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:16px;letter-spacing:0.01em">FarGlade<span style="color:oklch(0.55 0.03 150);font-weight:400"> /devlog</span></span>
+      </a>
+      <div style="display:flex;align-items:center;gap:24px;font-family:'JetBrains Mono',monospace;font-size:13px">
+        <a href="#" style="text-decoration:none;color:oklch(0.66 0.02 150)">devlog</a>
+        <a href="#" style="text-decoration:none;color:oklch(0.66 0.02 150)">about</a>
+        <a href="#" style="text-decoration:none;color:oklch(0.78 0.15 150);font-weight:500">source ↗</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- article -->
+  <main style="max-width:720px;margin:0 auto;padding:60px 28px 40px">
+
+    <!-- category -->
+    <div style="display:inline-flex;align-items:center;gap:8px;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.06em;text-transform:uppercase;color:oklch(0.78 0.15 150);margin-bottom:22px;border:1px solid oklch(0.4 0.08 152);padding:5px 11px">
+      <span style="width:7px;height:7px;background:oklch(0.72 0.17 150);flex:none"></span>
+      rendering · gpu
+    </div>
+
+    <!-- title -->
+    <h1 style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:44px;line-height:1.08;letter-spacing:-0.02em;margin:0 0 18px;color:oklch(0.96 0.008 150)">Drawing the FarGlade world with indirect rendering</h1>
+    <p style="font-size:18px;line-height:1.55;color:oklch(0.66 0.02 150);margin:0 0 30px;max-width:60ch">A short subtitle goes here — one line on what the post covers and why it matters.</p>
+
+    <!-- meta -->
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-family:'JetBrains Mono',monospace;font-size:13px;color:oklch(0.55 0.02 150);padding-bottom:30px;border-bottom:1px solid oklch(0.27 0.02 158)">
+      <span style="display:flex;align-items:center;gap:8px;color:oklch(0.72 0.02 150)">
+        <span style="width:18px;height:18px;background:oklch(0.72 0.17 150);flex:none"></span>
+        your name
+      </span>
+      <span style="color:oklch(0.4 0.02 158)">·</span>
+      <span>jun 2026</span>
+      <span style="color:oklch(0.4 0.02 158)">·</span>
+      <span>00 min read</span>
+      <span style="margin-left:auto;display:inline-flex;align-items:center;gap:8px;border:1px solid oklch(0.38 0.04 230);background:oklch(0.2 0.018 230);padding:5px 11px;color:oklch(0.82 0.04 220)">
+        <span style="width:13px;height:13px;border:2px solid oklch(0.82 0.05 220);border-radius:50%;flex:none;position:relative"><span style="position:absolute;inset:2.5px;background:oklch(0.82 0.05 220);border-radius:50%"></span></span>
+        Built with Unreal Engine 5
+      </span>
+    </div>
+
+    <!-- hero image placeholder -->
+    <figure style="margin:34px 0 38px">
+      <div style="width:100%;aspect-ratio:16/9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;border:1px solid oklch(0.32 0.03 158);background:repeating-linear-gradient(45deg, oklch(0.23 0.025 152) 0 11px, oklch(0.2 0.018 158) 11px 22px)">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:13px;color:oklch(0.7 0.06 150);background:oklch(0.17 0.018 158);padding:6px 13px;border:1px solid oklch(0.38 0.05 152)">screenshot — FarGlade terrain</span>
+      </div>
+      <figcaption style="font-family:'JetBrains Mono',monospace;font-size:12px;color:oklch(0.5 0.02 150);margin-top:10px">Fig 1. caption text goes here.</figcaption>
+    </figure>
+
+    <!-- body placeholders -->
+    <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:27px;letter-spacing:-0.01em;margin:8px 0 16px;color:oklch(0.95 0.01 150);display:flex;align-items:center;gap:12px"><span style="width:10px;height:10px;background:oklch(0.72 0.17 150);flex:none"></span>The problem with one draw call per chunk</h2>
+    <p style="font-size:17px;line-height:1.75;color:oklch(0.78 0.012 150);margin:0 0 18px">Body paragraph placeholder. Write your technical explanation here — this column is set at a comfortable reading measure so longer passages of prose stay legible.</p>
+    <p style="font-size:17px;line-height:1.75;color:oklch(0.78 0.012 150);margin:0 0 30px">Another paragraph placeholder. Keep going as needed; headings below break the post into sections.</p>
+
+    <!-- pull / key point -->
+    <div style="border-left:3px solid oklch(0.72 0.17 150);background:oklch(0.22 0.025 152);padding:18px 22px;margin:0 0 32px">
+      <p style="font-size:19px;line-height:1.5;color:oklch(0.9 0.02 150);font-style:italic;margin:0">A key takeaway or pull-quote goes here to break up the page.</p>
+    </div>
+
+    <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:27px;letter-spacing:-0.01em;margin:8px 0 16px;color:oklch(0.95 0.01 150);display:flex;align-items:center;gap:12px"><span style="width:10px;height:10px;background:oklch(0.72 0.17 150);flex:none"></span>Building the indirect draw buffer</h2>
+    <p style="font-size:17px;line-height:1.75;color:oklch(0.78 0.012 150);margin:0 0 22px">Body paragraph placeholder explaining the approach.</p>
+
+    <!-- code block placeholder -->
+    <div style="border:1px solid oklch(0.32 0.03 158);background:oklch(0.14 0.015 158);margin:0 0 30px">
+      <div style="display:flex;align-items:center;gap:7px;padding:11px 16px;border-bottom:1px solid oklch(0.27 0.02 158)">
+        <span style="width:9px;height:9px;background:oklch(0.72 0.17 150)"></span>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:oklch(0.6 0.03 150)">draw_indirect.glsl</span>
+      </div>
+      <pre style="margin:0;padding:18px 16px;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.7;color:oklch(0.82 0.06 150);min-height:120px;overflow-x:auto">// paste code snippet here
+//
+//
+//
+</pre>
+    </div>
+
+    <p style="font-size:17px;line-height:1.75;color:oklch(0.78 0.012 150);margin:0 0 38px">Closing paragraph placeholder.</p>
+
+    <!-- footer / signoff -->
+    <div style="border-top:1px solid oklch(0.27 0.02 158);padding-top:26px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
+      <div style="display:flex;align-items:center;gap:12px">
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:1fr 1fr 1fr;width:34px;height:34px;gap:1.5px;flex:none">
+          <div style="background:oklch(0.72 0.17 150)"></div>
+          <div style="background:transparent"></div>
+          <div style="background:oklch(0.5 0.12 152)"></div>
+          <div style="background:transparent"></div>
+          <div style="background:oklch(0.72 0.17 150)"></div>
+          <div style="background:transparent"></div>
+          <div style="background:oklch(0.5 0.12 152)"></div>
+          <div style="background:transparent"></div>
+          <div style="background:oklch(0.72 0.17 150)"></div>
+        </div>
+        <div>
+          <div style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:14px;color:oklch(0.95 0.01 150)">Your Name</div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:oklch(0.55 0.02 150)">building FarGlade · graphics &amp; engine</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:16px;font-family:'JetBrains Mono',monospace;font-size:13px">
+        <a href="#" style="text-decoration:none;color:oklch(0.78 0.15 150)">github</a>
+        <a href="#" style="text-decoration:none;color:oklch(0.78 0.15 150)">itch.io</a>
+      </div>
+    </div>
+
+  </main>
+
+  <div style="text-align:center;font-family:'JetBrains Mono',monospace;font-size:12px;color:oklch(0.45 0.02 150);padding:28px 28px 44px">FarGlade — 2026</div>
+
+</div>
+</x-dc>
+</body>
+</html>
