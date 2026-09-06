@@ -1,13 +1,10 @@
 ---
 import VoxelMark from "./VoxelMark.astro";
-import { SOURCE_URL } from "../consts";
 import { withBase } from "../utils/posts";
 
 const home = withBase("/");
-const about = withBase("/about/");
 const path = Astro.url.pathname;
 const isHome = path === home || path === home.replace(/\/$/, "");
-const isAbout = path.startsWith(about.replace(/\/$/, ""));
 ---
 
 <div class="accent-strip"></div>
@@ -19,10 +16,6 @@ const isAbout = path.startsWith(about.replace(/\/$/, ""));
     </a>
     <div class="nav-links">
       <a class:list={{ active: isHome }} href={home}>devlog</a>
-      <a class:list={{ active: isAbout }} href={about}>about</a>
-      <a class="source-link" href={SOURCE_URL} target="_blank" rel="noreferrer">
-        source <span aria-hidden="true">↗</span>
-      </a>
     </div>
   </nav>
 </header>
