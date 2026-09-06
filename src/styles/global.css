@@ -300,6 +300,7 @@ img { display: block; width: 100%; height: auto; }
 .prose h2::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 12px; background: var(--accent); vertical-align: 3px; }
 .prose h3 { margin: 34px 0 12px; color: var(--text); font: 600 21px/1.3 var(--display); }
 .prose p { margin: 0 0 20px; }
+.prose img[src$=".svg"] { max-width: 480px; margin: 30px auto; }
 .prose a { color: var(--accent-bright); text-underline-offset: 3px; }
 .prose strong { color: var(--text); }
 .prose ul, .prose ol { margin: 0 0 25px; padding-left: 25px; }

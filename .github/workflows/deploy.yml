@@ -19,6 +19,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      # Enables GitHub Pages (source: GitHub Actions) on first run if it is not enabled yet.
+      - uses: actions/configure-pages@v5
+        with:
+          enablement: true
       - uses: withastro/action@v4
   deploy:
     needs: build

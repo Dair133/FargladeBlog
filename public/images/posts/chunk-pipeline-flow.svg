@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 850" role="img" aria-labelledby="title desc" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <title id="title">From noise to a resident chunk</title>
+  <desc id="desc">Noise is generated on the GPU, read back, built into dense CPU blocks, and stored sparsely. A worker creates a separate GPU payload. Stage 3 uploads it and connects the resident slot to the renderer.</desc>
+  <rect width="480" height="850" rx="12" fill="#111814"/>
+  <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#7fb894"/></marker></defs>
+  <text x="24" y="36" fill="#7fb894" font-size="17" font-weight="600">ONE CHUNK THROUGH THE PIPELINE</text>
+  <g fill="#202f27" stroke="#40564a"><rect x="24" y="58" width="432" height="104" rx="8"/><rect x="24" y="212" width="432" height="104" rx="8"/><rect x="24" y="366" width="432" height="104" rx="8"/><rect x="24" y="544" width="432" height="104" rx="8"/><rect x="24" y="716" width="432" height="104" rx="8"/></g>
+  <g fill="#7fb894" font-size="16" font-weight="600"><text x="44" y="84">GPU · BATCH OF UP TO 500 CHUNKS</text><text x="44" y="238">CPU WORKER · STAGE 1</text><text x="44" y="392">CPU STORAGE · STAGE 1 COMPLETE</text><text x="44" y="570">CPU WORKER · STAGE 2</text><text x="44" y="742">GPU · STAGE 3 COMPLETE</text></g>
+  <g fill="#f1f5f2" font-size="23" font-weight="600"><text x="44" y="115">Per-column terrain data</text><text x="44" y="269">Temporary blocks array</text><text x="44" y="423">Sparse blocks, kept for gameplay</text><text x="44" y="601">Separate rendering payload</text><text x="44" y="773">Resident chunk slot</text></g>
+  <g fill="#cbd4ce" font-size="18"><text x="44" y="143">Height, biome, and terrain features</text><text x="44" y="297">24 × 24 × 4000 block IDs</text><text x="44" y="451">Uniform values + mixed 8 × 8 × 8 bricks</text><text x="44" y="629">Occupancy + exposed surface block IDs</text><text x="44" y="801">Space claimed in preallocated buffers</text></g>
+  <g stroke="#7fb894" stroke-width="2" marker-end="url(#arrow)"><path d="M54 168V201"/><path d="M54 322V355"/><path d="M54 476V533"/><path d="M54 654V705"/></g>
+  <g fill="#b7c2ba" font-size="17"><text x="78" y="192">Read back, queue, then build</text><text x="78" y="346">Pack bricks; release dense array</text><text x="78" y="498">Take a snapshot and pack for rendering</text><text x="78" y="521">CPU gameplay blocks remain available</text><text x="78" y="681">Upload queue</text><text x="78" y="702">Stage 3: stage data, then upload</text></g>
+</svg>

@@ -1,6 +1,6 @@
 ---
 import type { Post } from "../utils/posts";
-import { formatDate, getReadingTime } from "../utils/posts";
+import { formatDate, getReadingTime, withBase } from "../utils/posts";
 
 interface Props {
   post: Post;
@@ -8,18 +8,19 @@ interface Props {
 }
 
 const { post, featured = false } = Astro.props;
+const href = withBase(`/posts/${post.id}/`);
 ---
 
 <article class:list={["post-card", { "post-card--featured": featured }]}>
-  <a class="post-card__image" href={`/posts/${post.id}/`} tabindex="-1" aria-hidden="true">
-    <img src={post.data.hero} alt="" loading={featured ? "eager" : "lazy"} />
+  <a class="post-card__image" href={href} tabindex="-1" aria-hidden="true">
+    <img src={withBase(post.data.hero)} alt="" loading={featured ? "eager" : "lazy"} />
   </a>
   <div class="post-card__content">
     <div class="post-card__eyebrow">
       {featured && <span class="status-dot"></span>}
       <span>{featured ? "Featured entry" : post.data.tags.slice(0, 2).join(" · ")}</span>
     </div>
-    <h2><a href={`/posts/${post.id}/`}>{post.data.title}</a></h2>
+    <h2><a href={href}>{post.data.title}</a></h2>
     <p>{post.data.description}</p>
     <div class="post-card__meta">
       <time datetime={post.data.published.toISOString()}>{formatDate(post.data.published)}</time>

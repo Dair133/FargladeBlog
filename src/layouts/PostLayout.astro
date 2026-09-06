@@ -1,7 +1,7 @@
 ---
 import BaseLayout from "./BaseLayout.astro";
 import { AUTHOR_NAME } from "../consts";
-import { formatDate, getReadingTime, type Post } from "../utils/posts";
+import { formatDate, getReadingTime, withBase, type Post } from "../utils/posts";
 
 interface Props {
   post: Post;
@@ -9,9 +9,10 @@ interface Props {
 
 const { post } = Astro.props;
 const { data } = post;
+const hero = withBase(data.hero);
 ---
 
-<BaseLayout title={data.title} description={data.description} image={data.hero} type="article">
+<BaseLayout title={data.title} description={data.description} image={hero} type="article">
   <article class="article-shell">
     <header class="article-header">
       <div class="category-label"><span></span>{data.tags.join(" · ")}</div>
@@ -28,7 +29,7 @@ const { data } = post;
     </header>
 
     <figure class="article-hero">
-      <img src={data.hero} alt={data.heroAlt} />
+      <img src={hero} alt={data.heroAlt} />
       <figcaption>Development image for {data.title.toLowerCase()}.</figcaption>
     </figure>
 
@@ -38,7 +39,7 @@ const { data } = post;
 
     <aside class="article-signoff">
       <span>End of entry</span>
-      <a href="/">← Back to devlog</a>
+      <a href={withBase("/")}>← Back to devlog</a>
     </aside>
   </article>
 </BaseLayout>

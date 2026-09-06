@@ -1,22 +1,25 @@
 ---
 import VoxelMark from "./VoxelMark.astro";
 import { SOURCE_URL } from "../consts";
+import { withBase } from "../utils/posts";
 
+const home = withBase("/");
+const about = withBase("/about/");
 const path = Astro.url.pathname;
-const isHome = path === "/";
-const isAbout = path.startsWith("/about");
+const isHome = path === home || path === home.replace(/\/$/, "");
+const isAbout = path.startsWith(about.replace(/\/$/, ""));
 ---
 
 <div class="accent-strip"></div>
 <header class="site-header">
   <nav class="nav-shell" aria-label="Primary navigation">
-    <a class="brand" href="/" aria-label="FarGlade devlog home">
+    <a class="brand" href={home} aria-label="FarGlade devlog home">
       <VoxelMark />
       <span>FarGlade <b>/devlog</b></span>
     </a>
     <div class="nav-links">
-      <a class:list={{ active: isHome }} href="/">devlog</a>
-      <a class:list={{ active: isAbout }} href="/about/">about</a>
+      <a class:list={{ active: isHome }} href={home}>devlog</a>
+      <a class:list={{ active: isAbout }} href={about}>about</a>
       <a class="source-link" href={SOURCE_URL} target="_blank" rel="noreferrer">
         source <span aria-hidden="true">↗</span>
       </a>
