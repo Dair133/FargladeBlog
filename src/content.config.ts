@@ -12,6 +12,8 @@ const posts = defineCollection({
     tags: z.array(z.string()).default([]),
     hero: z.string(),
     heroAlt: z.string(),
+    // Optional image carousel shown in place of the single hero image.
+    gallery: z.array(z.object({ src: z.string(), caption: z.string() })).optional(),
     engine: z.string().optional(),
     featured: z.boolean().default(false),
     draft: z.boolean().default(false),

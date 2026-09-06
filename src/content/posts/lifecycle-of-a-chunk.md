@@ -3,8 +3,19 @@ title: "The lifecycle of a chunk"
 description: "How a 24 × 24 × 4000 column of voxels becomes terrain: generating blocks, keeping them compact, and making them available to the renderer."
 published: 2026-09-06
 tags: ["World", "Systems"]
-hero: "/images/posts/raycast-terrain.jpg"
-heroAlt: "A voxel pine forest and lake seen from above, with far terrain on the horizon"
+hero: "/images/posts/gallery-01-forest-wide.jpg"
+heroAlt: "Wide view of a voxel forest"
+gallery:
+  - src: "/images/posts/gallery-01-forest-wide.jpg"
+    caption: "Wide view of a forest"
+  - src: "/images/posts/gallery-02-snow-sunset.jpg"
+    caption: "Snow pine forest at sunset"
+  - src: "/images/posts/gallery-03-mountain-forest.jpg"
+    caption: "On top of a mountain looking down on a large forest"
+  - src: "/images/posts/gallery-04-jungle-scatter.jpg"
+    caption: "Jungle biome, experimenting with different Rayleigh scattering"
+  - src: "/images/posts/gallery-05-jungle-day.jpg"
+    caption: "Jungle biome during the day"
 engine: "Unreal Engine 5"
 featured: true
 draft: false

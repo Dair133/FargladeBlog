@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "./BaseLayout.astro";
+import HeroGallery from "../components/HeroGallery.astro";
 import { AUTHOR_NAME } from "../consts";
 import { formatDate, getReadingTime, withBase, type Post } from "../utils/posts";
 
@@ -28,10 +29,14 @@ const hero = withBase(data.hero);
       </div>
     </header>
 
-    <figure class="article-hero">
-      <img src={hero} alt={data.heroAlt} />
-      <figcaption>Development image for {data.title.toLowerCase()}.</figcaption>
-    </figure>
+    {data.gallery && data.gallery.length > 0 ? (
+      <HeroGallery images={data.gallery} />
+    ) : (
+      <figure class="article-hero">
+        <img src={hero} alt={data.heroAlt} />
+        <figcaption>Development image for {data.title.toLowerCase()}.</figcaption>
+      </figure>
+    )}
 
     <div class="prose">
       <slot />

@@ -1,0 +1,60 @@
+---
+import { withBase } from "../utils/posts";
+
+interface Props {
+  images: { src: string; caption: string }[];
+}
+
+const { images } = Astro.props;
+---
+
+<figure class="hero-gallery" data-gallery>
+  <div class="hero-gallery__viewport">
+    {images.map((img, i) => (
+      <img
+        src={withBase(img.src)}
+        alt={img.caption}
+        loading={i === 0 ? "eager" : "lazy"}
+        class:list={["hero-gallery__img", { "is-active": i === 0 }]}
+        data-index={i}
+      />
+    ))}
+    <button class="hero-gallery__arrow hero-gallery__arrow--prev" type="button" aria-label="Previous image" data-prev>
+      <span aria-hidden="true">&#8249;</span>
+    </button>
+    <button class="hero-gallery__arrow hero-gallery__arrow--next" type="button" aria-label="Next image" data-next>
+      <span aria-hidden="true">&#8250;</span>
+    </button>
+    <figcaption class="hero-gallery__caption" data-caption aria-live="polite">{images[0]?.caption}</figcaption>
+  </div>
+  <div class="hero-gallery__dots" role="tablist" aria-label="Choose image">
+    {images.map((_, i) => (
+      <button type="button" class:list={["hero-gallery__dot", { "is-active": i === 0 }]} data-dot={i} aria-label={`Image ${i + 1}`}></button>
+    ))}
+  </div>
+</figure>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-gallery]").forEach((root) => {
+    const imgs = Array.from(root.querySelectorAll<HTMLImageElement>(".hero-gallery__img"));
+    const dots = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-dot]"));
+    const caption = root.querySelector<HTMLElement>("[data-caption]");
+    let index = 0;
+
+    const show = (next: number) => {
+      index = (next + imgs.length) % imgs.length;
+      imgs.forEach((img, i) => img.classList.toggle("is-active", i === index));
+      dots.forEach((dot, i) => dot.classList.toggle("is-active", i === index));
+      if (caption) caption.textContent = imgs[index].alt;
+    };
+
+    root.querySelector("[data-prev]")?.addEventListener("click", () => show(index - 1));
+    root.querySelector("[data-next]")?.addEventListener("click", () => show(index + 1));
+    dots.forEach((dot, i) => dot.addEventListener("click", () => show(i)));
+    root.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") show(index - 1);
+      if (e.key === "ArrowRight") show(index + 1);
+    });
+    root.tabIndex = 0;
+  });
+</script>
